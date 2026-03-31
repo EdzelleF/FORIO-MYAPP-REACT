@@ -1,0 +1,178 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@theme {
+  --font-poppins: "Poppins", sans-serif;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth scroll-p-16;
+  }
+
+  body {
+    @apply overflow-x-hidden font-poppins text-black/80 text-base bg-white dark:bg-gray-900 dark:text-white/80;
+  }
+
+  .container {
+    @apply max-w-7xl w-full mx-auto px-4;
+  }
+
+  h1 {
+    @apply text-[clamp(2rem,6vw,3rem)] font-bold;
+  }
+
+  h2 {
+    @apply text-[clamp(1.5rem,5vw,2.5rem)] font-bold;
+  }
+
+  h3 {
+    @apply text-[clamp(1.25rem,4vw,2rem)] font-bold;
+  }
+
+  h4 {
+    @apply text-[clamp(1rem,3vw,1.75rem)] font-bold;
+  }
+
+  h5 {
+    @apply text-xl font-semibold;
+  }
+
+  h6 {
+    @apply text-lg font-semibold;
+  }
+}
+
+@layer components {
+  header {
+    @apply bg-white dark:bg-gray-900;
+  }
+
+  .title {
+    @apply mt-2 mb-4 leading-10;
+  }
+
+  .btn {
+    @apply inline-block px-6 py-3 rounded-lg font-medium w-full text-center md:w-auto;
+  }
+
+  .btn--blue {
+    @apply bg-blue-600 text-white hover:bg-blue-700;
+  }
+
+  .btn--gray {
+    @apply border border-gray-300 hover:bg-gray-100 hover:text-black/80 dark:border-white/20 dark:hover:bg-gray-800 dark:hover:text-white;
+  }
+
+  .card,
+  .eventCard,
+  .testimonialItem {
+    @apply bg-white dark:bg-gray-800 dark:text-white p-8 rounded-xl shadow-md;
+  }
+
+  .card img {
+    @apply size-16 mb-6;
+  }
+
+  .card h3,
+  .eventCard h5 {
+    @apply font-semibold mb-3 text-blue-700;
+  }
+
+  .card p {
+    @apply mb-5;
+  }
+
+  .card a {
+    @apply text-blue-600 font-medium hover:text-blue-700;
+  }
+
+  #about ul li {
+    @apply flex gap-2 mb-4;
+  }
+
+  .testimonialItem img {
+    @apply size-20 object-cover rounded-full mx-auto mb-4;
+  }
+
+  .testimonialItem p {
+    @apply italic mb-4;
+  }
+
+  .eventTab {
+    @apply font-bold border-r pr-3 cursor-pointer lg:px-10;
+  }
+
+  .eventTab:last-child {
+    @apply border-none;
+  }
+
+  .eventTab.active {
+    @apply text-black dark:text-white;
+  }
+
+  .contactDetail {
+    @apply flex gap-3 mb-8 mt-6;
+  }
+
+  .contactHours {
+    @apply flex justify-between items-center;
+  }
+
+  form input,
+  form textarea {
+    @apply w-full px-4 py-2 border border-black/30 dark:border-white/20 bg-white dark:bg-gray-900 rounded-lg mt-3 mb-6 focus:ring-2 focus:ring-blue-500 focus:outline-none;
+  }
+
+  footer h5 {
+    @apply mb-4 text-white;
+  }
+
+  .footerLink {
+    @apply space-y-2;
+  }
+
+  .footerLink li {
+    @apply text-white/60 hover:text-white;
+  }
+
+  .footerDetail {
+    @apply flex gap-3 mb-4 text-white/60;
+  }
+
+  .footerSocial {
+    @apply flex gap-5 mt-3 md:mt-0;
+  }
+
+  .footerSocial li {
+    @apply text-white/60 hover:text-white;
+  }
+}
